@@ -1,0 +1,28 @@
+# Quick start fitting settings YAML file
+# This file contains only the required configuration options for a basic fitting run.
+# Uncomment and modify optional settings in fit_settings.yaml for advanced configuration.
+
+# Required: Geometry file path
+geometry_file: "g.vti"
+
+# Required: Phase name in the material definition
+phase_name: "Aluminum"
+
+# Required: Base material configuration file
+material_base_file: "material_base.yaml"
+
+# Required: Load cases dictionary
+# Format: load_case_name: [load_yaml_file, reference_data_file]
+load_cases:
+  X: ["tensionX.yaml", "1234.dat"]
+
+# Required: Parameter names to optimize
+# These should match keys in the plastic section of material_base.yaml
+param_names: ["a_sl", "h_0_sl-sl", "xi_0_sl", "xi_inf_sl"]
+
+# Required: Optimizer to use
+# Options: Nelder-Mead, Powell, L-BFGS-B, differential_evolution
+optimizer: "Nelder-Mead"
+
+# Optional: Debug mode for quick testing
+debug: true

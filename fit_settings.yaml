@@ -1,0 +1,82 @@
+# Example fitting settings YAML file
+# This file contains all possible configuration options for the parameter fitting procedure.
+# Required options are uncommented. Optional/advanced options are commented out.
+# For a quick start, you can use just the required options and uncomment others as needed.
+
+# Required: Geometry file path
+geometry_file: "g.vti"
+
+# Required: Phase name in the material definition
+phase_name: "Aluminum"
+
+# Required: Base material configuration file
+material_base_file: "material_base.yaml"
+
+# Required: Load cases dictionary
+# Format: load_case_name: [load_yaml_file, reference_data_file]
+load_cases:
+  X: ["tensionX.yaml", "1234.dat"]
+
+# Required: Parameter names to optimize
+# These should match keys in the plastic section of material_base.yaml
+param_names: ["a_sl", "h_0_sl-sl", "xi_0_sl", "xi_inf_sl"]
+
+# Required: Optimizer to use
+# Options: Nelder-Mead, Powell, L-BFGS-B, differential_evolution
+optimizer: "Nelder-Mead"
+
+# Optional: Output settings
+output:
+  plot_raw_data: true  # Whether to plot raw and interpolated reference data
+  save_plots: true     # Whether to save plots during optimization
+  save_configs: true   # Whether to save material configs during optimization
+
+# Optional: Debug mode - runs minimal iterations to test fitting method correctness
+# When true, overrides optimizer options with minimal values for quick testing
+debug: false
+
+# Optional: Parameter bounds for optimization
+# Format: [[min1, max1], [min2, max2], ...] or null for default (0.2, 1.8) for each parameter
+# bounds: [[0.2, 1.8], [0.2, 1.8], [0.2, 1.8], [0.2, 1.8]]
+
+# Optional: Simulation settings
+simulation_settings:
+  eps_max: 0.32    # Maximum strain for simulation
+  scaling: 1000000  # Stress scaling factor (1e6)
+
+# Optional: Optimizer-specific options
+# If not provided, uses debug defaults when debug=true, or production defaults when debug=false
+# Uncomment and modify as needed for fine-tuning
+# optimizer_options:
+#   # For Nelder-Mead
+#   maxiter: 200
+#   maxfev: 800
+#   xatol: 0.01
+#   fatol: 0.001
+#   adaptive: true
+#   disp: true
+#
+#   # For Powell
+#   maxiter: 100
+#   maxfev: 600
+#   xtol: 0.01
+#   ftol: 0.001
+#   disp: true
+#
+#   # For L-BFGS-B
+#   maxiter: 100
+#   maxfun: 400
+#   ftol: 1e-6
+#   gtol: 1e-4
+#   eps: 0.01
+#   disp: true
+#
+#   # For differential_evolution
+#   maxiter: 30
+#   popsize: 8
+#   tol: 0.01
+#   atol: 0.001
+#   polish: true
+#   disp: true
+#   seed: 42
+
