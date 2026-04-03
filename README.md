@@ -17,6 +17,7 @@ The fitting procedure is configured via YAML files. Two example configuration fi
 - `load_cases`: Dictionary mapping load case names to [load_yaml_file, reference_data_file] pairs
 - `param_names`: List of parameter names to optimize (must match keys in material_base.yaml)
 - `optimizer`: Optimization algorithm ("Nelder-Mead", "Powell", "L-BFGS-B", "differential_evolution")
+- `DAMASK_grid` should be available in your terminal for fitting
 
 ### Optional Settings
 
